@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Browser Inspect — Network Tab (/api/expenses)</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background: #f1f5f9; margin: 0; padding: 28px; display: flex; justify-content: center; }
+    .devtools { width: 920px; background: #fff; border: 2px solid #111827; border-radius: 10px; box-shadow: 6px 6px 0 #111827; overflow: hidden; }
+    .tabs { display: flex; gap: 20px; padding: 10px 18px; background: #f8fafc; border-bottom: 1.5px solid #111827; font-size: 13px; color: #475569; }
+    .tabs .active { color: #111827; font-weight: 700; border-bottom: 2.5px solid #111827; padding-bottom: 4px; }
+    .filter-bar { padding: 8px 18px; font-size: 12px; color: #334155; border-bottom: 1.5px solid #111827; background: #ffffff; }
+    .split { display: grid; grid-template-columns: 1.15fr 1fr; min-height: 330px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    th { background: #111827; color: #fff; font-weight: 600; }
+    tr.selected td { background: #e2e8f0; font-weight: 700; }
+    .detail-pane { background: #111827; color: #f8fafc; padding: 14px 16px; border-left: 2px solid #111827; font-family: Consolas, monospace; font-size: 12px; }
+    .subtabs { display: flex; gap: 16px; color: #94a3b8; border-bottom: 1px solid #334155; padding-bottom: 8px; margin-bottom: 12px; font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; }
+    .subtabs .active { color: #ffffff; font-weight: 700; border-bottom: 2px solid #ffffff; padding-bottom: 4px; }
+    .meta-comment { color: #94a3b8; margin-bottom: 10px; line-height: 1.5; }
+    pre { margin: 0; white-space: pre-wrap; color: #a7f3d0; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <div class="devtools">
+    <div class="tabs">
+      <span>Elements</span>
+      <span>Console</span>
+      <span>Sources</span>
+      <span class="active">Network</span>
+      <span>Application</span>
+    </div>
+    <div class="filter-bar">
+      <strong>Filter:</strong> /api/expenses &nbsp;|&nbsp; Fetch/XHR &nbsp;|&nbsp; Preserve log &nbsp;|&nbsp; Disable cache
+    </div>
+    <div class="split">
+      <div>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Method</th>
+              <th>Status</th>
+              <th>Type</th>
+              <th>Size</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for log in logs %}
+            <tr class="{{ 'selected' if selected and log == selected else '' }}">
+              <td>{{ log.name }}</td>
+              <td>{{ log.method }}</td>
+              <td>{{ log.status }}</td>
+              <td>fetch</td>
+              <td>{{ log.size }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="detail-pane">
+        <div class="subtabs">
+          <span>Headers</span>
+          <span>Payload</span>
+          <span class="active">Response</span>
+          <span>Timing</span>
+        </div>
+        {% if selected %}
+        <div class="meta-comment">
+          // Request URL: {{ selected.url }}<br>
+          // Request Method: {{ selected.method }}<br>
+          // Status Code: {{ selected.status }}
+        </div>
+        <pre id="jsonResp">{{ selected.response_body }}</pre>
+        {% else %}
+        <div class="meta-comment">No API requests captured yet.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <script>
+    const pre = document.getElementById("jsonResp");
+    if (pre) {
+      try {
+        pre.textContent = JSON.stringify(JSON.parse(pre.textContent), null, 2);
+      } catch (e) {}
+    }
+  </script>
+</body>
+</html>

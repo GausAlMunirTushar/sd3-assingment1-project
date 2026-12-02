@@ -1,0 +1,306 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  background-color: #f1f5f9;
+  margin: 0;
+  padding: 28px 16px;
+  display: flex;
+  justify-content: center;
+  color: #111827;
+}
+
+.container {
+  width: 100%;
+  max-width: 780px;
+}
+
+.card {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  border: 2px solid #111827;
+  box-shadow: 6px 6px 0px #111827;
+  margin-bottom: 18px;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  border-bottom: 2px solid #111827;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.tech-tag {
+  font-size: 12px;
+  font-weight: 600;
+  background: #111827;
+  color: #ffffff;
+  padding: 5px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* CSS Grid for Summary Cards */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.summary-box {
+  background: #f8fafc;
+  border: 1.5px solid #111827;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-box.paid {
+  background: #ecfdf5;
+}
+
+.summary-box.unpaid {
+  background: #fffbeb;
+}
+
+.summary-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #4b5563;
+  font-weight: 600;
+}
+
+.summary-value {
+  font-size: 18px;
+  margin-top: 4px;
+  color: #111827;
+}
+
+/* CSS Flexbox for Expense Form */
+.expense-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+  padding: 9px 12px;
+  border: 2px solid #111827;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #ffffff;
+}
+
+#expenseTitle {
+  flex: 2;
+  min-width: 220px;
+}
+
+#expenseCategory,
+#expenseAmount,
+#expenseDate,
+#expenseStatus {
+  flex: 1;
+  min-width: 120px;
+}
+
+.btn-primary {
+  background: #111827;
+  color: #ffffff;
+  border: 2px solid #111827;
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #1f2937;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: #111827;
+  border: 2px solid #111827;
+  padding: 9px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-error {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hidden {
+  display: none;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.list-header h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.db-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1d4ed8;
+  text-decoration: none;
+}
+
+.db-link:hover {
+  text-decoration: underline;
+}
+
+.expense-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid #111827;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  background: #fafafa;
+}
+
+.expense-item.unpaid {
+  background: #fffbeb;
+}
+
+.expense-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.expense-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border: 1px solid #111827;
+  border-radius: 4px;
+  background: #ffffff;
+  font-weight: 600;
+  color: #111827;
+}
+
+.badge.paid {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge.unpaid {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.amount-pill {
+  font-weight: 700;
+  color: #111827;
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.actions button {
+  padding: 5px 10px;
+  border: 1.5px solid #111827;
+  border-radius: 5px;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.actions .btn-del {
+  background: #111827;
+  color: #ffffff;
+}
+
+.api-box {
+  background: #111827;
+  color: #f8fafc;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+
+.api-header {
+  color: #cbd5e1;
+  font-weight: 700;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #374151;
+  padding-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  color: #a7f3d0;
+  line-height: 1.45;
+  max-height: 220px;
+  overflow-y: auto;
+}

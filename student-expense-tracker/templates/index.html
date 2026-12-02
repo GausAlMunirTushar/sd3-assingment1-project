@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusSpend — Student Expense Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <header class="app-header">
+        <div>
+          <h1>CampusSpend — Student Expense Tracker</h1>
+          <p class="subtitle">Track daily campus expenses with full Python Flask + SQLite CRUD API</p>
+        </div>
+        <span class="tech-tag">Flask + SQLite API</span>
+      </header>
+
+      <!-- SUMMARY METRICS (CSS GRID) -->
+      <section class="summary-grid" aria-label="Expense Summary">
+        <div class="summary-box">
+          <span class="summary-label">Total Spent</span>
+          <strong class="summary-value" id="totalAmount">৳0.00</strong>
+        </div>
+        <div class="summary-box paid">
+          <span class="summary-label">Paid</span>
+          <strong class="summary-value" id="paidAmount">৳0.00</strong>
+        </div>
+        <div class="summary-box unpaid">
+          <span class="summary-label">Unpaid</span>
+          <strong class="summary-value" id="unpaidAmount">৳0.00</strong>
+        </div>
+        <div class="summary-box">
+          <span class="summary-label">Records</span>
+          <strong class="summary-value" id="totalCount">0</strong>
+        </div>
+      </section>
+
+      <!-- CREATE / UPDATE EXPENSE FORM -->
+      <form id="expenseForm" class="expense-form" novalidate>
+        <input type="hidden" id="editingId" value="">
+        <div class="form-row">
+          <input type="text" id="expenseTitle" name="title" placeholder="Expense title (e.g., Campus Cafeteria Lunch)" required>
+          <select id="expenseCategory" name="category">
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Books & Supplies">Books &amp; Supplies</option>
+            <option value="Utilities">Utilities</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <input type="number" id="expenseAmount" name="amount" placeholder="Amount (BDT)" min="1" step="0.01" required>
+          <input type="date" id="expenseDate" name="expense_date" required>
+          <select id="expenseStatus" name="status">
+            <option value="Paid">Paid</option>
+            <option value="Unpaid">Unpaid</option>
+          </select>
+          <button type="submit" class="btn-primary" id="addBtn">+ Add Expense</button>
+          <button type="button" class="btn-secondary hidden" id="cancelEditBtn">Cancel</button>
+        </div>
+        <p id="formError" class="form-error hidden" role="alert"></p>
+      </form>
+
+      <!-- READ EXPENSE LIST -->
+      <div class="list-header">
+        <h2>Expense Records</h2>
+        <a href="/db-view" class="db-link" target="_blank">Inspect SQLite Table &rarr;</a>
+      </div>
+      <ul class="expense-list" id="expenseList"></ul>
+    </div>
+
+    <!-- LIVE API & JSON INSPECTOR -->
+    <section class="api-box" aria-label="Live API Inspector">
+      <div class="api-header">
+        <span id="apiActionLabel">Last API Call: GET /api/expenses &rarr; 200 OK</span>
+        <span>Database: expenses.db (table: expenses)</span>
+      </div>
+      <pre id="apiJsonOutput">Loading expenses from Flask REST API...</pre>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
